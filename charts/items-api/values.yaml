@@ -1,0 +1,68 @@
+replicaCount: 1
+
+image:
+  repository: items-api
+  tag: local
+  pullPolicy: IfNotPresent
+
+nameOverride: ""
+fullnameOverride: ""
+
+service:
+  type: ClusterIP
+  port: 8080
+
+ingress:
+  enabled: true
+  className: traefik
+  annotations: {}
+  hosts:
+    - host: ""
+      paths:
+        - path: /api
+          pathType: Prefix
+        - path: /health
+          pathType: Exact
+    - host: "item-apis.localhost"
+      paths:
+        - path: /api
+          pathType: Prefix
+        - path: /health
+          pathType: Exact
+    - host: "item-apis-localhost"
+      paths:
+        - path: /api
+          pathType: Prefix
+        - path: /health
+          pathType: Exact
+
+resources:
+  requests:
+    cpu: 100m
+    memory: 128Mi
+  limits:
+    cpu: 500m
+    memory: 512Mi
+
+podSecurityContext:
+  runAsNonRoot: true
+  runAsUser: 10001
+  runAsGroup: 10001
+  fsGroup: 10001
+
+securityContext:
+  allowPrivilegeEscalation: false
+  capabilities:
+    drop:
+      - ALL
+  readOnlyRootFilesystem: false
+
+readinessProbe:
+  path: /health
+  initialDelaySeconds: 5
+  periodSeconds: 10
+
+livenessProbe:
+  path: /health
+  initialDelaySeconds: 20
+  periodSeconds: 20

@@ -1,0 +1,8 @@
+Items API has been installed.
+
+Validate through Traefik:
+  curl http://localhost:30080/health
+  curl http://localhost:30080/api/items
+
+Check Kubernetes resources:
+  kubectl get pods,svc,ingress -n {{ .Release.Namespace }}

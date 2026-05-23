@@ -1,0 +1,6 @@
+apiVersion: v2
+name: items-api
+description: Sample Spring Boot REST API deployed behind Traefik
+type: application
+version: 0.1.0
+appVersion: "0.0.1"
